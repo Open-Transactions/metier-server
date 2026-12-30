@@ -70,7 +70,7 @@ otcommon_print_build_details(METIER_SERVER_PEDANTIC_BUILD "")
 otcommon_find_system_libraries()
 find_package(
   opentxs
-  3
+  4
   CONFIG
   REQUIRED
 )
@@ -86,6 +86,13 @@ find_package(
 add_executable(${PROJECT_NAME} "")
 otcommon_configure_target_cxx(${PROJECT_NAME})
 otcommon_define_signed_overflow(${PROJECT_NAME})
+if(OTCOMMON_COMPILER_IS_CLANG)
+  target_compile_options(
+    metier-server
+    PRIVATE "-Wno-lifetime-safety-cross-tu-constructor-suggestions"
+            "-Wno-lifetime-safety-cross-tu-suggestions"
+  )
+endif()
 target_link_libraries(
   ${PROJECT_NAME} PUBLIC opentxs::libopentxs Boost::program_options
 )
